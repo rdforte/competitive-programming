@@ -3,6 +3,7 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"strings"
 )
 
 //go:embed sample.txt
@@ -12,12 +13,12 @@ var fileSampleInput string
 var fileInput string
 
 func main() {
-	input := getInput(true)
-	part1(input)
-	part2(input)
+	program := strings.TrimSpace(getInput(false))
+	part1(program)
+	part2(program)
 }
 
-func part1(input string) {
+func part1(program string) {
 	waypoints := []rune("roygbv")
 
 	steps := 0
@@ -25,15 +26,11 @@ func part1(input string) {
 	i := 0
 
 WAYPOINT:
-	for _, waypoint := range input {
-		if waypoint == '\n' {
-			break
-		}
-
+	for _, pro := range program {
 		for {
 			i = ((i + 1) % len(waypoints))
 			steps++
-			if waypoints[i] == waypoint {
+			if waypoints[i] == pro {
 				continue WAYPOINT
 			}
 		}
@@ -42,25 +39,27 @@ WAYPOINT:
 	fmt.Printf("RES: %d\n", steps)
 }
 
-func part2(input string) {
+func part2(program string) {
 	waypoints := []byte("roygbv")
 
-	i := 0
-	for range input {
-		if waypoints[i] == input[0] {
-			break
+	pro := make([]rune, 0, len(program))
+
+OUTER:
+	for i := 0; ; i = (i + (len(waypoints) - 1)) % len(waypoints) {
+		w := rune(waypoints[i])
+		for _, p := range program {
+
+			if w == p {
+				pro = append(pro, p)
+			}
+
+			if len(pro) == len(program) {
+				break OUTER
+			}
 		}
-		i++
 	}
 
-
-  for j := i, count := 0; count < len(waypoints) ; j = ((j + 1) % len(waypoints)) {
-    
-	}
-
-	fmt.Println(i)
-
-	fmt.Printf("RES: %d\n", 0)
+	part1(string(pro))
 }
 
 func getInput(isSample bool) string {
