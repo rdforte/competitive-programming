@@ -13,7 +13,8 @@ var fileSampleInput string
 var fileInput string
 
 func main() {
-	program := getInput(false)
+	isSample := false
+	program := getInput(isSample)
 	part1(program)
 	part2(program)
 }
