@@ -47,6 +47,55 @@ func part1(program string) {
 }
 
 func part2(program string) {
+	rowsWithNewline := strings.Split(program, "\n")
+	rows := rowsWithNewline[:len(rowsWithNewline)-1]
+
+	boxCount := 0
+	for rIdx, row := range rows {
+		for cIdx, point := range row {
+			if point == '#' { // found top left corner
+
+				// recurse down and left to find bottom left corner, find each # along the way and its coords
+				var bottomLefts [][]int
+				var dfs func(r, c int)
+				dfs = func(r, c int) {
+					if r >= len(rows) || c < 0 {
+						return
+					}
+
+					if rows[r][c] == '#' {
+						bottomLefts = append(bottomLefts, []int{r, c})
+					}
+
+					dfs(r+1, c)
+					dfs(r, c-1)
+				}
+
+				dfs(rIdx+1, cIdx)
+
+				for _, coords := range bottomLefts {
+					r, c := coords[0], coords[1]
+					rowDiff := r - rIdx
+					colDiff := cIdx - c
+					// check top right
+					bottomLeftRIdx := r + colDiff
+					bottomLeftCIdx := c + rowDiff
+					if bottomLeftRIdx >= len(rows) || bottomLeftCIdx >= len(row) {
+						continue
+					}
+
+					if rows[bottomLeftRIdx][bottomLeftCIdx] != '#' {
+						continue
+					}
+
+					// check bottom right
+
+				}
+			}
+		}
+	}
+
+	fmt.Printf("RES: %d\n", boxCount)
 }
 
 func getInput(isSample bool) string {
