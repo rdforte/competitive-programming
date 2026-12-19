@@ -78,18 +78,23 @@ func part2(program string) {
 					rowDiff := r - rIdx
 					colDiff := cIdx - c
 					// check top right
-					bottomLeftRIdx := r + colDiff
-					bottomLeftCIdx := c + rowDiff
-					if bottomLeftRIdx >= len(rows) || bottomLeftCIdx >= len(row) {
+					topRightRIdx := r + colDiff
+					topRightCIdx := c + rowDiff
+					if topRightRIdx >= len(rows) || topRightCIdx >= len(row) {
 						continue
 					}
 
-					if rows[bottomLeftRIdx][bottomLeftCIdx] != '#' {
+					if rows[topRightRIdx][topRightCIdx] != '#' {
 						continue
 					}
 
 					// check bottom right
-
+					bottomRightRIdx := topRightRIdx + colDiff
+					bottomRightCIdx := topRightCIdx - rowDiff
+					if rows[bottomRightRIdx][bottomRightCIdx] != '#' {
+						continue
+					}
+					boxCount++
 				}
 			}
 		}
