@@ -46,6 +46,7 @@ func part1(program string) {
 	fmt.Printf("RES: %d\n", boxCount)
 }
 
+// side note how we look at the rotation is a matter of perspective. I always slant left for the rectangle
 func part2(program string) {
 	rowsWithNewline := strings.Split(program, "\n")
 	rows := rowsWithNewline[:len(rowsWithNewline)-1]
@@ -57,11 +58,18 @@ func part2(program string) {
 
 				// recurse down and left to find bottom left corner, find each # along the way and its coords
 				var bottomLefts [][]int
+				var traversed = make([][]bool, 0, len(rows))
+				for range rows {
+					traversed = append(traversed, make([]bool, len(rows[0])))
+				}
+
 				var dfs func(r, c int)
 				dfs = func(r, c int) {
-					if r >= len(rows) || c < 0 {
+					if r >= len(rows) || c < 0 || traversed[r][c] {
 						return
 					}
+
+					traversed[r][c] = true
 
 					if rows[r][c] == '#' {
 						bottomLefts = append(bottomLefts, []int{r, c})
@@ -77,23 +85,29 @@ func part2(program string) {
 					r, c := coords[0], coords[1]
 					rowDiff := r - rIdx
 					colDiff := cIdx - c
+
 					// check top right
-					topRightRIdx := r + colDiff
-					topRightCIdx := c + rowDiff
+					topRightRIdx := rIdx + colDiff
+					topRightCIdx := cIdx + rowDiff
+
 					if topRightRIdx >= len(rows) || topRightCIdx >= len(row) {
 						continue
 					}
-
 					if rows[topRightRIdx][topRightCIdx] != '#' {
 						continue
 					}
 
 					// check bottom right
-					bottomRightRIdx := topRightRIdx + colDiff
-					bottomRightCIdx := topRightCIdx - rowDiff
+					bottomRightRIdx := topRightRIdx + rowDiff
+					bottomRightCIdx := topRightCIdx - colDiff
+
+					if bottomRightRIdx >= len(rows) || bottomRightCIdx >= len(row) {
+						continue
+					}
 					if rows[bottomRightRIdx][bottomRightCIdx] != '#' {
 						continue
 					}
+
 					boxCount++
 				}
 			}
